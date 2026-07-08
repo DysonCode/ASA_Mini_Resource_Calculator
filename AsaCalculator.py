@@ -20,8 +20,24 @@ def calculate_raw_materials(recipe_name, target_amount):
         print(f"- {ingredient}: {required_amount * target_amount // recipe['yield']}")
 
 def calculate_max_yield(recipe_name, available_resources):
-    
-    pass
+    recipe = RECIPES.get(recipe_name)
+    if not recipe:
+        print("Recipe not found.")
+        return
+    possible_craft_amount = []
+    for ingredient, required_amount in recipe ["ingredients"].items():
+        if ingredient in available_resources:
+            possible_craft_amount.append(available_resources[ingredient] // required_amount)
+    if possible_craft_amount:
+        crafting_cycles = min(possible_craft_amount)
+        max_yield = crafting_cycles * recipe["yield"]
+        resources_left = {ingredient: available_resources[ingredient] - (crafting_cycles * required_amount) for ingredient, required_amount in recipe["ingredients"].items()}
+        print(f"Maximum yield for {recipe_name}: {max_yield}")
+        print(f"Amount of crafts possible: {crafting_cycles}")
+        print(f"Resources left after crafting: {resources_left}")
+    else:
+        print(f"Not enough resources to craft any units of {recipe_name}.")
+
 def menu():
     while True:
         print("\n ASA Resource Calculator")
@@ -34,11 +50,12 @@ def menu():
         if choice == "1":
             recipe_name = input("What to craft? (sparkpoweder/gunpowder): ").strip().lower()
             target_amount = int(input("How much to craft?: "))
-            print("test1")
             calculate_raw_materials(recipe_name, target_amount)
         
         elif choice == "2":
-            print("test2")
+            recipe_name = input("What to craft? (sparkpowder/gunpowder): ").strip().lower()
+            available_resources = {ingredient: int(input(f"How much {ingredient} do you have?: ")) for ingredient in RECIPES[recipe_name]["ingredients"]}
+            calculate_max_yield(recipe_name, available_resources)
 
 
         elif choice == "3":
