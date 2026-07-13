@@ -1,25 +1,12 @@
-RECIPES = {
-    "sparkpowder": {
-        "ingredients": {"flint": 2, "stone": 1},
-        "yield": 2
-    },
-    "gunpowder": {
-        "ingredients": {"sparkpowder": 1, "charcoal": 1},
-        "yield": 1
-    },
-    "narcotics": {
-        "ingredients": {"narcoberries": 5, "spoiled meat": 1},
-        "yield": 1
-    },
-    "stimulant": {
-        "ingredients": {"stimberries": 5, "sparkpowder": 2},
-        "yield": 1
-    },
-    "cementing paste": {
-        "ingredients": {"chitin": 4, "stone": 8},
-        "yield": 1
-    }
-}
+import json
+
+with open ("recipes.json", "r") as file:
+    Json_Info = json.load(file)
+    RECIPES = Json_Info["recipes"]
+    ALIASES = Json_Info["aliases"]
+
+
+
 # Scaling for crafting stations
 
 # Mortar & Pestle
@@ -38,7 +25,7 @@ def get_station():
         print("Invalid input. Please enter 'm' or 'c'.")
 
 def calculate_raw_materials(recipe_name, target_amount, station):
-    recipe = RECIPES.get(recipe_name)
+    recipe = RECIPES.get(recipe_name) or RECIPES.get(ALIASES.get(recipe_name))
     if not recipe:
         print("Recipe not found.")
         return
@@ -56,7 +43,7 @@ def calculate_raw_materials(recipe_name, target_amount, station):
         print(f"- {ingredient}: {(required_amount * ingredient_modifier) * target_amount // (recipe['yield'] * yield_modifier)}")
 
 def calculate_max_yield(recipe_name, available_resources, station):
-    recipe = RECIPES.get(recipe_name)
+    recipe = RECIPES.get(recipe_name) or RECIPES.get(ALIASES.get(recipe_name))
     if not recipe:
         print("Recipe not found.")
         return
@@ -98,11 +85,13 @@ def menu():
 
         if choice == "1":
             recipe_name = input("What to craft?: ").strip().lower()
+            recipe_name = ALIASES.get(recipe_name, recipe_name)
             target_amount = int(input("How much to craft?: "))
             calculate_raw_materials(recipe_name, target_amount, station)
         
         elif choice == "2":
             recipe_name = input("What to craft?: ").strip().lower()
+            recipe_name = ALIASES.get(recipe_name, recipe_name)
             available_resources = {ingredient: int(input(f"How much {ingredient} do you have?: ")) for ingredient in RECIPES[recipe_name]["ingredients"]}
             calculate_max_yield(recipe_name, available_resources, station)
 
