@@ -1,0 +1,67 @@
+{
+  "stations": {
+    "mortar_pestle": {
+      "alias": "m",
+      "display_name": "Mortar & Pestle",
+      "ingredient_modifier": 1,
+      "yield_modifier": 1
+    },
+    "chemistry_bench": {
+      "alias": "c",
+      "display_name": "Chemistry Station",
+      "ingredient_modifier": 4,
+      "yield_modifier": 6
+    }
+  },
+"recipes": {
+    "sparkpowder": {
+      "display_name": "Sparkpowder",
+      "station": "mortar_pestle",
+      "ingredients": { "flint": 2, "stone": 1 },
+      "yield": 2
+    },
+    "gunpowder": {
+      "display_name": "Gunpowder",
+      "station": "mortar_pestle",
+      "ingredients": { "sparkpowder": 1, "charcoal": 1 },
+      "yield": 1
+    },
+    "narcotics": {
+      "display_name": "Narcotics",
+      "station": "mortar_pestle",
+      "ingredients": { "narcoberries": 5, "spoiled meat": 1 },
+      "yield": 1
+    },
+    "stimulant": {
+      "display_name": "Stimulant",
+      "station": "mortar_pestle",
+      "ingredients": { "stimberries": 5, "sparkpowder": 2 },
+      "yield": 1
+    },
+    "cementing paste": {
+      "display_name": "Cementing Paste",
+      "station": "mortar_pestle",
+      "ingredients": { "chitin": 4, "stone": 8 },
+      "yield": 1
+    },
+    "bug repellent": {
+      "display_name": "Bug Repellent",
+      "station": "mortar_pestle",
+      "ingredients": { "pelt": 6, "narcotics": 2, "citronal": 4, "rockarrot": 4 },
+      "yield": 1
+    },
+    "propellant": {
+      "display_name": "Propellant",
+      "station": "mortar_pestle",
+      "ingredients": { "sulfur": 1, "cactus sap": 1, "oil": 1 },
+      "yield": 1
+    }
+  },
+  "aliases": {
+    "cp": "cementing paste",
+    "paste": "cementing paste",
+    "sp": "sparkpowder",
+    "spark": "sparkpowder",
+    "gp": "gunpowder"
+  }
+}
